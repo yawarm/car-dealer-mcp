@@ -1,0 +1,12 @@
+services:
+  car-dealer-mcp:
+    build: .
+    image: car-dealer-mcp:latest
+    container_name: car-dealer-mcp
+    ports:
+      - "8000:8000"
+    environment:
+      MCP_TRANSPORT: streamable-http
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: "8000"
+    restart: unless-stopped
