@@ -101,7 +101,7 @@ pytest
 
 ## Dev Container
 
-Open the folder in VS Code and choose **Reopen in Container**. You get Python 3.12, all dev dependencies, the Python and Jupyter extensions, port 8000 forwarded, and access to the host's Docker (docker-outside-of-docker), so `docker compose up`, `pytest`, the demo client and the notebook all work inside the container.
+Open the folder in VS Code and choose **Reopen in Container**. You get Python 3.12, all dev dependencies, the Python and Jupyter extensions, and access to the host's Docker (docker-outside-of-docker), so `docker compose up`, `pytest`, the demo client and the notebook all work inside the container.
 
 The server container started by `docker compose up` runs on the host's Docker, not inside the dev container, so `localhost:8000` inside the dev container doesn't reach it. The dev container therefore sets `MCP_URL=http://host.docker.internal:8000/mcp`, which `client/demo_client.py` picks up automatically. On the host (outside the dev container) the client keeps using `http://localhost:8000/mcp`.
 
